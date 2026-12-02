@@ -62,3 +62,8 @@ jobs:
           path: docs
       - id: d
         uses: actions/deploy-pages@v4
+        continue-on-error: true   # まれに「artifact が見つからない」で失敗するので、少し待ってやり直す
+      - if: steps.d.outcome == 'failure'
+        run: sleep 45
+      - if: steps.d.outcome == 'failure'
+        uses: actions/deploy-pages@v4
